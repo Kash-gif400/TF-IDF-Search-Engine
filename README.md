@@ -1,9 +1,14 @@
 # TF-IDF-Search-Engine
 A search engine that utilises the TF IDF algorithm and can scan documents to give important search results
-Mathematical Information Retrieval Engine
-A vector-space information retrieval engine engineered from scratch in Python and NumPy. Built without high-level machine learning libraries (scikit-learn, nltk, etc.), this project models document collections as high-dimensional geometric vectors to compute relevance through statistical term weighting and inner-product geometry.
+# Mathematical Information Retrieval Engine
 
-Project Architecture
+A vector-space information retrieval engine engineered from scratch in **Python** and **NumPy**. Built without high-level machine learning libraries (`scikit-learn`, `nltk`, etc.), this project models document collections as high-dimensional geometric vectors to compute relevance through statistical term weighting and inner-product geometry.
+
+---
+
+## Project Architecture
+
+```text
 mathematical-retrieval-engine/
 │
 ├── core_indexer/        # Regex tokenization, vocabulary mapping, & inverted index
@@ -13,16 +18,14 @@ mathematical-retrieval-engine/
 ├── corpus/              # Multi-topic .txt document repository (25 STEM articles)
 ├── data/                # Exported JSON vocabulary & inverted index mappings
 └── README.md            # Scientific research logbook & architecture documentation
+
 Mathematical Formulation
-Logarithmic Term Frequency ( Log-TF ): Dampens raw term counts ( 𝑓𝑡,𝑑 ) to prevent longer documents from dominating relevance scores:
-TF(𝑡,𝑑)={log10(1+𝑓𝑡,𝑑)0if 𝑓𝑡,𝑑>0otherwise 
-
-Inverse Document Frequency ( IDF ): Penalizes high-frequency terms appearing across multiple documents ( 𝑑𝑓𝑡 ) within a corpus of size  𝑁 :
-IDF(𝑡)=log10(𝑁𝑑𝑓𝑡) 
-
-Cosine Similarity Ranking: Evaluates the cosine of the angle between an IDF-weighted query vector  𝐪  and each document column vector  𝐝𝑗  in the TF-IDF matrix:
-Similarity(𝐪,𝐝𝑗)=𝐪⋅𝐝𝑗‖𝐪‖2‖𝐝𝑗‖2+𝜖 
-
+1. Logarithmic Term Frequency ( Log-TF ): Dampens raw term counts ( 𝑓𝑡,𝑑 ) to prevent longer documents from dominating relevance scores:
+TF(𝑡,𝑑)={log10(1+𝑓𝑡,𝑑) if 𝑓𝑡,𝑑>0, 0 otherwise
+2. Inverse Document Frequency ( IDF ): Penalizes high-frequency terms appearing across multiple documents ( 𝑑𝑓𝑡 ) within a corpus of size  𝑁 :
+IDF(𝑡)=log10(𝑁/𝑑𝑓𝑡)
+3. Cosine Similarity Ranking: Evaluates the cosine of the angle between an IDF-weighted query vector  𝐪  and each document column vector  𝐝𝑗  in the TF-IDF matrix:
+Similarity(𝐪,𝐝𝑗) = 𝐪⋅𝐝𝑗 / ‖𝐪‖2‖𝐝𝑗‖2+𝜖
 Scientific Research Logbook
 Milestone 1: Core Text Normalization & Inverted Index
 Date: October 25 – November 8, 2026
@@ -35,7 +38,7 @@ Verification: Validated spatial coordinate geometry on an initial  21×2  test c
 Milestone 3: Vectorized Log-TF, IDF Broadcasting, & Cosine Similarity
 Date: November 11 – November 13, 2026
 Implementation: Applied vectorized logarithmic dampening via np.where(M > 0, np.log10(1 + M), 0.0) to avoid  −∞  singularities on zero entries. Computed document frequencies along axis=1, reshaped the 1D IDF vector via .reshape(-1, 1), and generated the  𝐌tfidf  matrix through NumPy broadcasting.
-Verification: Tested the retrieval pipeline with the query "matrix transformations", returning an exact cosine similarity score of 0.47140453 ( 232√ ) for doc_beta.txt and 0.0 for doc_alpha.txt.
+Verification: Tested the retrieval pipeline with the query "matrix transformations", returning an exact cosine similarity score of 0.47140453 ( 2/ 3√2 ) for doc_beta.txt and 0.0 for doc_alpha.txt.
 Milestone 4: Modular Search Refactoring & Edge-Case Guardrails
 Date: November 14, 2026
 Implementation: Encapsulated the query tokenization, IDF query weighting (q_vec * IDF.flatten()), dot-product calculation, and descending np.argsort() ranking into a reusable search(query, top_k=5) function. Added a Euclidean norm guard (q_norm == 0) to exit cleanly on out-of-vocabulary queries.
